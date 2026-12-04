@@ -99,6 +99,13 @@
       "when": 1795070668152,
       "tag": "0013_normalizar_cedulas_clientes",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796404509597,
+      "tag": "0014_empresa_cliente",
+      "breakpoints": true
     }
   ]
 }

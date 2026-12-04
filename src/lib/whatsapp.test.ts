@@ -13,6 +13,7 @@ const base: FacturaDetalle = {
   clienteIdentificacion: "1085123456",
   clienteTelefono: "300 123 4567",
   clienteDireccion: "Calle 18 #25-30, barrio Las Cuadras",
+  clienteEmpresa: "",
   clienteSector: "Centro",
   vendedorNombre: "Luisa",
   total: 95000,

@@ -103,6 +103,12 @@ export function DetalleCliente({
                 <dt className="inline font-bold">Dirección: </dt>
                 <dd className="inline">{cliente.direccion}</dd>
               </div>
+              {cliente.empresa && (
+                <div className="break-words">
+                  <dt className="inline font-bold">Empresa: </dt>
+                  <dd className="inline">{cliente.empresa}</dd>
+                </div>
+              )}
               <div>
                 <dt className="inline font-bold">Sector: </dt>
                 <dd className="inline">{cliente.sector}</dd>
@@ -233,6 +239,7 @@ function EditarCliente({ cliente, onCerrar, onGuardado }: { cliente: ClienteDeta
     nombre: cliente.nombre,
     telefono: cliente.telefono,
     direccion: cliente.direccion,
+    empresa: cliente.empresa,
     sector: cliente.sector,
   });
   const [errores, setErrores] = useState<Partial<Record<keyof ClienteDatos, string>>>({});
@@ -276,8 +283,9 @@ function EditarCliente({ cliente, onCerrar, onGuardado }: { cliente: ClienteDeta
       <form onSubmit={guardar} className="space-y-5" noValidate>
         <Mensaje tono="info">Las facturas anteriores conservan los datos que tenían el día de la venta.</Mensaje>
         {errorGeneral && <Mensaje tono="peligro">{errorGeneral}</Mensaje>}
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid items-start gap-5 md:grid-cols-2">
           <Campo
+            className="md:col-span-2"
             etiqueta="Nombre"
             value={form.nombre}
             onChange={(e) => cambiar("nombre", e.target.value)}
@@ -304,14 +312,6 @@ function EditarCliente({ cliente, onCerrar, onGuardado }: { cliente: ClienteDeta
             obligatorio
             autoComplete="off"
           />
-          <Selector etiqueta="Sector" value={form.sector} onChange={(e) => cambiar("sector", e.target.value)} error={errores.sector} obligatorio>
-            {!sectores && <option value={form.sector}>Cargando sectores…</option>}
-            {nombresSector.map((nombre) => (
-              <option key={nombre} value={nombre}>
-                {nombre}
-              </option>
-            ))}
-          </Selector>
           <Campo
             className="md:col-span-2"
             etiqueta="Dirección completa (con barrio)"
@@ -321,6 +321,23 @@ function EditarCliente({ cliente, onCerrar, onGuardado }: { cliente: ClienteDeta
             obligatorio
             autoComplete="off"
           />
+          <Campo
+            etiqueta="Empresa (opcional)"
+            value={form.empresa}
+            onChange={(e) => cambiar("empresa", e.target.value)}
+            error={errores.empresa}
+            ayuda="Donde trabaja el cliente, si aplica."
+            maxLength={120}
+            autoComplete="off"
+          />
+          <Selector etiqueta="Sector" value={form.sector} onChange={(e) => cambiar("sector", e.target.value)} error={errores.sector} obligatorio>
+            {!sectores && <option value={form.sector}>Cargando sectores…</option>}
+            {nombresSector.map((nombre) => (
+              <option key={nombre} value={nombre}>
+                {nombre}
+              </option>
+            ))}
+          </Selector>
         </div>
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <Boton variante="secundario" onClick={onCerrar}>

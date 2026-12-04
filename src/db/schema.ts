@@ -231,6 +231,8 @@ export const clientes = pgTable(
     nombre: text("nombre").notNull(),
     telefono: text("telefono").notNull(),
     direccion: text("direccion").notNull(),
+    /** Empresa donde trabaja el cliente (opcional: "" si no aplica). */
+    empresa: text("empresa").notNull().default(""),
     sector: text("sector").notNull(),
     /*
      * Columnas para el buscador de clientes (se recalculan en cada inserción y edición):
@@ -275,6 +277,7 @@ export const facturas = pgTable(
     clienteNombreBusqueda: text("cliente_nombre_busqueda").notNull().default(""),
     clienteTelefono: text("cliente_telefono").notNull(),
     clienteDireccion: text("cliente_direccion").notNull(),
+    clienteEmpresa: text("cliente_empresa").notNull().default(""),
     clienteSector: text("cliente_sector").notNull(),
     subtotal: integer("subtotal").notNull(),
     adicional: integer("adicional").notNull().default(0),

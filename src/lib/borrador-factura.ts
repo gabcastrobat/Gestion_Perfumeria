@@ -53,6 +53,8 @@ const esquemaBorrador = z.object({
     nombre: z.string(),
     telefono: z.string(),
     direccion: z.string(),
+    // Borradores anteriores no traían empresa: queda vacía
+    empresa: z.string().default(""),
     sector: z.string(),
   }),
   lineas: z.array(

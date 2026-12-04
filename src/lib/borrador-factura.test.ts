@@ -9,7 +9,7 @@ const base: BorradorFactura = {
   version: 1,
   guardadoEn: AHORA,
   tipo: "NORMAL",
-  cliente: { identificacion: "12345", nombre: "Ana", telefono: "", direccion: "", sector: "" },
+  cliente: { identificacion: "12345", nombre: "Ana", telefono: "", direccion: "", empresa: "", sector: "" },
   lineas: [{ producto: producto("a"), cantidad: 2 }],
   descuento: 0,
   adicional: 0,
@@ -22,6 +22,11 @@ const base: BorradorFactura = {
 describe("leerBorrador", () => {
   it("lee un borrador válido", () => {
     assert.deepEqual(leerBorrador(JSON.stringify(base), AHORA), base);
+  });
+  it("abre borradores guardados antes del campo empresa (queda vacía)", () => {
+    const { empresa: _sinEmpresa, ...clienteViejo } = base.cliente;
+    const viejo = leerBorrador(JSON.stringify({ ...base, cliente: clienteViejo }), AHORA);
+    assert.equal(viejo?.cliente.empresa, "");
   });
   it("descarta texto dañado, de otra versión o vencido", () => {
     assert.equal(leerBorrador("{no es json", AHORA), null);
@@ -80,7 +85,7 @@ describe("cuotasVigentes", () => {
       version: 1,
       guardadoEn: AHORA,
       tipo: "CREDITO",
-      cliente: { identificacion: "1", nombre: "Ana", telefono: "", direccion: "", sector: "" },
+      cliente: { identificacion: "1", nombre: "Ana", telefono: "", direccion: "", empresa: "", sector: "" },
       lineas: [],
       descuento: 0,
       adicional: 0,

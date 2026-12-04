@@ -239,6 +239,8 @@ export const clienteSchema = z.object({
   nombre: texto("El nombre del cliente"),
   telefono: telefonoSchema,
   direccion: texto("La dirección", 160, "f"),
+  /** Empresa donde trabaja el cliente: opcional ("" si no aplica). */
+  empresa: z.string().trim().max(120, "La empresa es demasiado larga.").optional().default(""),
   sector: texto("El sector", 80),
 });
 

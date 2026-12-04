@@ -20,4 +20,13 @@ describe("clienteSchema", () => {
     const m = mensajes({ identificacion: "12345", nombre: "Ana", telefono: "3001234567", direccion: "x".repeat(161), sector: "Centro" });
     assert.equal(m.direccion, "La dirección es demasiado larga.");
   });
+  it("la empresa es opcional: si no viene queda vacía", () => {
+    const r = clienteSchema.parse({ identificacion: "12345", nombre: "Ana", telefono: "3001234567", direccion: "Calle 1", sector: "Centro" });
+    assert.equal(r.empresa, "");
+  });
+  it("guarda la empresa sin espacios sobrantes y limita su largo", () => {
+    const datos = { identificacion: "12345", nombre: "Ana", telefono: "3001234567", direccion: "Calle 1", sector: "Centro" };
+    assert.equal(clienteSchema.parse({ ...datos, empresa: "  Almacenes Éxito  " }).empresa, "Almacenes Éxito");
+    assert.equal(mensajes({ ...datos, empresa: "x".repeat(121) }).empresa, "La empresa es demasiado larga.");
+  });
 });

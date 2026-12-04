@@ -52,6 +52,7 @@ export function VistaFactura({ factura }: { factura: FacturaDetalle }) {
         <p><b>Identificación:</b> {factura.clienteIdentificacion}</p>
         <p><b>Teléfono:</b> {factura.clienteTelefono}</p>
         <p><b>Dirección:</b> {factura.clienteDireccion}</p>
+        {factura.clienteEmpresa && <p><b>Empresa:</b> {factura.clienteEmpresa}</p>}
         <p><b>Sector:</b> {factura.clienteSector}</p>
       </div>
 

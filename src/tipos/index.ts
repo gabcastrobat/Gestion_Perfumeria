@@ -29,6 +29,8 @@ export interface ClienteDatos {
   nombre: string;
   telefono: string;
   direccion: string;
+  /** Empresa donde trabaja el cliente ("" si no aplica). */
+  empresa: string;
   sector: string;
 }
 
@@ -161,6 +163,7 @@ export interface ResultadoAnulacion {
 export interface FacturaDetalle extends FacturaResumen {
   clienteTelefono: string;
   clienteDireccion: string;
+  clienteEmpresa: string;
   clienteSector: string;
   vendedorNombre: string;
   subtotal: number;

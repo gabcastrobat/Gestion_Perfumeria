@@ -1,5 +1,5 @@
 /**
- * Datos del cliente para la factura: identificación, nombre, número, dirección y sector.
+ * Datos del cliente para la factura: identificación, nombre, número, dirección, empresa (opcional) y sector.
  * - El cliente se busca SOLO por cédula (para no confundir clientes con nombres parecidos).
  *   La búsqueda va directo a los clientes del local: aunque tenga 0 compras o todas sus ventas
  *   anuladas, sus datos se llenan solos.
@@ -32,7 +32,7 @@ import { Campo, Selector } from "../ui/Campo";
 /** Cada campo ocupa 3 filas de la cuadrícula (etiqueta, campo, ayuda) y se alinea con su vecino. */
 const EN_FILA = "md:row-span-3 md:grid md:grid-rows-subgrid md:gap-y-0 md:[&>label]:self-end";
 
-export const CLIENTE_VACIO: ClienteDatos = { identificacion: "", nombre: "", telefono: "", direccion: "", sector: "" };
+export const CLIENTE_VACIO: ClienteDatos = { identificacion: "", nombre: "", telefono: "", direccion: "", empresa: "", sector: "" };
 
 interface Props {
   valor: ClienteDatos;
@@ -172,21 +172,31 @@ export function DatosCliente({ valor, onCambio, errores, sectores }: Props) {
         error={errores.telefono}
         obligatorio
       />
+      <Campo
+        className="md:col-span-2"
+        etiqueta="Dirección con barrio"
+        autoComplete="off"
+        value={valor.direccion}
+        onChange={(e) => cambiar("direccion", e.target.value)}
+        error={errores.direccion}
+        ayuda="Ejemplo: Calle 18 #25-30, barrio Las Cuadras"
+        obligatorio
+      />
       {/*
-        Dirección y sector en la misma fila (en celular, uno debajo del otro). Con subgrid, la etiqueta,
+        Empresa y sector en la misma fila (en celular, uno debajo del otro). Con subgrid, la etiqueta,
         el campo y la ayuda de los dos comparten filas: los campos quedan alineados aunque una etiqueta
         ocupe dos líneas (por ejemplo a 768 px o con letra grande).
       */}
       <div className="grid gap-5 md:col-span-2 md:grid-cols-2">
         <Campo
           className={EN_FILA}
-          etiqueta="Dirección con barrio"
+          etiqueta="Empresa (opcional)"
           autoComplete="off"
-          value={valor.direccion}
-          onChange={(e) => cambiar("direccion", e.target.value)}
-          error={errores.direccion}
-          ayuda="Ejemplo: Calle 18 #25-30, barrio Las Cuadras"
-          obligatorio
+          maxLength={120}
+          value={valor.empresa}
+          onChange={(e) => cambiar("empresa", e.target.value)}
+          error={errores.empresa}
+          ayuda="Donde trabaja el cliente, si aplica."
         />
         {sectores?.length === 0 ? (
           <div className="md:row-span-3 md:self-end">

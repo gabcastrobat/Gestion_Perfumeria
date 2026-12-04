@@ -12,7 +12,7 @@ import {
 } from "./busqueda-cliente";
 import { clienteSchema } from "./validaciones";
 
-const IVAN: ClienteDatos = { identificacion: "1080044910", nombre: "Ivan vallejo", telefono: "3015999565", direccion: "Calle 1", sector: "Sur" };
+const IVAN: ClienteDatos = { identificacion: "1080044910", nombre: "Ivan vallejo", telefono: "3015999565", direccion: "Calle 1", empresa: "", sector: "Sur" };
 
 describe("normalizarIdentificacion", () => {
   it("deja solo los dígitos (puntos, espacios, guiones y caracteres invisibles)", () => {
