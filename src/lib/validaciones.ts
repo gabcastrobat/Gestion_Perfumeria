@@ -332,6 +332,15 @@ export const agregarSectoresSchema = z.object({
   nombres: z.array(nombreSector).min(1, "Escribe al menos un sector.").max(300, "Máximo 300 sectores a la vez."),
 });
 
+/** Un solo sector, el que agrega el vendedor desde la factura. */
+export const agregarSectorSchema = z.object({ nombre: nombreSector });
+
+/** Ubicación GPS del vendedor para detectar el barrio (llega como texto en la URL). */
+export const coordenadasSchema = z.object({
+  lat: z.coerce.number({ error: "Latitud no válida." }).min(-90, "Latitud no válida.").max(90, "Latitud no válida."),
+  lon: z.coerce.number({ error: "Longitud no válida." }).min(-180, "Longitud no válida.").max(180, "Longitud no válida."),
+});
+
 export const editarSectorSchema = z.object({
   nombre: nombreSector.optional(),
   activo: z.boolean().optional(),

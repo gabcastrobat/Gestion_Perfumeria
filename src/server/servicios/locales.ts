@@ -4,9 +4,10 @@
 import "server-only";
 import { asc, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { categoriasGasto, locales } from "@/db/schema";
+import { categoriasGasto, locales, sectores } from "@/db/schema";
 import { NOMBRE_CATEGORIA_PERSONAL } from "@/lib/gastos";
 import { ApiError } from "@/lib/api";
+import { SECTORES_INICIALES } from "@/lib/sectores-iniciales";
 
 /** Categorías de gastos con las que empieza cada local nuevo. */
 const CATEGORIAS_INICIALES = [
@@ -55,6 +56,7 @@ export async function crearLocal(datos: { nombre: string; direccion: string; tel
       // Gastos propios de la dueña: se ven aparte y no se restan de la utilidad
       { localId: local.id, nombre: NOMBRE_CATEGORIA_PERSONAL, personal: true },
     ]);
+    await tx.insert(sectores).values(SECTORES_INICIALES.map((nombre) => ({ localId: local.id, nombre })));
     return local;
   });
 }

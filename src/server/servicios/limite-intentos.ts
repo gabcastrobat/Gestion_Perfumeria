@@ -34,6 +34,8 @@ export const REGLAS = {
   registroPorIp: { maximo: 5, ventanaMin: 60, bloqueoMin: 60 },
   /** "Contraseña actual" equivocada al cambiar la propia contraseña. */
   passwordPorUsuario: { maximo: 5, ventanaMin: 15, bloqueoMin: 15 },
+  /** Consultas de barrio por GPS de un vendedor (el servicio de mapas es gratuito y limitado). */
+  ubicacionPorUsuario: { maximo: 30, ventanaMin: 10, bloqueoMin: 10 },
 } satisfies Record<string, Regla>;
 
 /**

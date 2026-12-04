@@ -100,14 +100,14 @@ export const MANUAL: SeccionManual[] = [
       {
         tipo: "parrafo",
         texto:
-          "Antes de la primera venta el local necesita cuatro cosas: existir, tener sectores, tener marcas y tener un vendedor asignado. Sin sectores el sistema no deja registrar facturas.",
+          "Antes de la primera venta el local necesita cuatro cosas: existir, tener sectores, tener marcas y tener un vendedor asignado. Sin sectores el sistema no deja registrar facturas (cada local nuevo ya trae los sectores principales de la ciudad).",
       },
       {
         tipo: "numerada",
         items: [
           "**Entra como administrador.** Usa el número de identificación y la contraseña de administrador que te entregaron al instalar el sistema.",
           "**Crea el local.** Ve a **Locales**, toca **Crear local**, escribe el nombre (dirección y teléfono son opcionales, pero salen impresos en la factura) y toca **Guardar**.",
-          "**Agrega los sectores de la ciudad.** En la tarjeta del local toca **Sectores de la ciudad**. Escribe cada sector y toca **Agregar**, o abre **Pegar varios a la vez**, escribe uno por línea y toca **Agregar todos**.",
+          "**Revisa los sectores de la ciudad.** El local nace con 13 sectores ya creados (Centro, Las Américas, Parque Bolívar…). Para ver o cambiar la lista, en la tarjeta del local toca **Sectores de la ciudad**. Escribe cada sector y toca **Agregar**, o abre **Pegar varios a la vez**, escribe uno por línea y toca **Agregar todos**.",
           "**Agrega las marcas.** En la tarjeta del local toca **Editar** y baja hasta **Marcas**. Son las casas de perfume (Dior, Lattafa, etc.). El vendedor también puede agregar marcas después, al crear un perfume.",
           "**Revisa las categorías de gastos.** En esa misma ventana, más abajo, está **Categorías de gastos**. El local nace con 7 categorías ya creadas; agrega o cambia las que necesites.",
           "**Crea la cuenta de vendedor.** Toca **Cerrar sesión**. En la pantalla de inicio toca **Crear una cuenta** y completa nombre, identificación, teléfono, correo y contraseña. Aparece el mensaje «¡Tu cuenta fue creada!».",
@@ -181,7 +181,7 @@ export const MANUAL: SeccionManual[] = [
         tipo: "numerada",
         items: [
           "En el menú toca **Facturación** y deja marcada la pestaña **Factura normal** («El cliente paga todo ahora»).",
-          "**Datos del cliente.** Escribe la **Identificación del cliente**. Si ya compró antes, el nombre, el teléfono, la dirección y el sector se llenan solos. Si es nuevo, complétalos y elige el **Sector** de la lista.",
+          "**Datos del cliente.** Escribe la **Identificación del cliente**. Si ya compró antes, el nombre, el teléfono, la dirección y el sector se llenan solos. Si es nuevo, complétalos y elige el **Sector** de la lista. Si la zona no está, toca **Agregar sector**, escribe el nombre y toca **Guardar y elegir**: queda elegida y guardada para las próximas ventas. En ventas a domicilio también puedes tocar **Usar mi ubicación**: el celular detecta el barrio donde estás y, al confirmar, queda como sector (la primera vez el navegador pide permiso para usar la ubicación; no se guarda tu ubicación, solo el nombre del barrio).",
           "**Productos.** Escribe parte del nombre o el código en **Buscar producto**. No importan mayúsculas ni tildes. Toca el botón **+** del perfume para agregarlo.",
           "Ajusta la cantidad con los botones **−** y **+**. Para sacar un perfume de la factura toca **Quitar**.",
           "**Opcional.** Abre **Aplicar descuento** para restar un valor, **Costo adicional** para sumar uno (por ejemplo el domicilio) o **Notas** para dejar un comentario en la factura.",
@@ -766,9 +766,9 @@ export const MANUAL: SeccionManual[] = [
             "El administrador lo vuelve a marcar en **Locales → Editar**",
           ],
           [
-            "«El administrador aún no ha agregado sectores para este local» y el botón de registrar no funciona",
+            "«Este local aún no tiene sectores» y el botón de registrar no funciona",
             "El local no tiene sectores",
-            "Agrégalos como administrador en **Locales → Sectores de la ciudad**",
+            "Toca **Agregar sector** en la factura, o agrégalos como administrador en **Locales → Sectores de la ciudad**",
           ],
           ["«No hay stock de … No se puede vender»", "El perfume está en cero", "Agrega unidades en **Inventario** y vuelve a facturar"],
           ["«Solo hay N unidades de …»", "Se pidió más cantidad de la que hay", "Baja la cantidad o agrega unidades al inventario"],

@@ -19,8 +19,9 @@ const encabezadosSeguridad = [
   { key: "X-Frame-Options", value: "DENY" },
   // A otros sitios (por ejemplo wa.me) solo se les dice el dominio, nunca la ruta con datos
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // Funciones del dispositivo que la app no usa quedan apagadas
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
+  // Funciones del dispositivo que la app no usa quedan apagadas.
+  // La ubicación solo la puede pedir la propia app (para detectar el barrio en ventas a domicilio).
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), browsing-topics=()" },
   // Aísla la ventana de la app de las que abre (wa.me) o que la abren
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   // Solo HTTPS durante 2 años (en local con http no aplica, por eso solo en producción)

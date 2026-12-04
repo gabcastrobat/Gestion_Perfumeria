@@ -87,6 +87,13 @@ export function FormularioFactura({ tipo, productoInicialId, onRegistrada }: Pro
   const sectores = consultaSectores.datos?.sectores ?? null;
   const sinSectores = sectores?.length === 0;
 
+  /** El vendedor agregó una zona desde la factura: recargar la lista y dejarla elegida. */
+  async function alAgregarSector(nombre: string) {
+    await consultaSectores.recargar();
+    setCliente((c) => ({ ...c, sector: nombre }));
+    setErroresCliente((e) => ({ ...e, sector: undefined }));
+  }
+
   useEffect(() => {
     if (!esCredito) return;
     setCuotas(configInicial());
@@ -389,7 +396,7 @@ export function FormularioFactura({ tipo, productoInicialId, onRegistrada }: Pro
       )}
 
       <Tarjeta>
-        <DatosCliente valor={cliente} onCambio={setCliente} errores={erroresCliente} sectores={sectores} />
+        <DatosCliente valor={cliente} onCambio={setCliente} errores={erroresCliente} sectores={sectores} onSectorAgregado={alAgregarSector} />
       </Tarjeta>
 
       <Tarjeta>
@@ -531,7 +538,7 @@ export function FormularioFactura({ tipo, productoInicialId, onRegistrada }: Pro
         </dl>
         {sinSectores && (
           <div className="mt-4">
-            <Mensaje tono="alerta">El administrador aún no ha agregado sectores para este local</Mensaje>
+            <Mensaje tono="alerta">Falta el sector: agrégalo en «1. Datos del cliente» con el botón «Agregar sector».</Mensaje>
           </div>
         )}
         <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">

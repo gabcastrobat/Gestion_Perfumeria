@@ -61,6 +61,20 @@ export async function agregarSectores(localId: string, nombres: string[]) {
   });
 }
 
+/**
+ * El vendedor agrega una zona que no está en la lista mientras factura.
+ * Si ya existe (sin importar mayúsculas) se usa esa; si estaba desactivada, se reactiva.
+ * Devuelve el nombre tal como quedó guardado, para dejarlo elegido en la factura.
+ */
+export async function agregarSectorDesdeFactura(localId: string, nombre: string) {
+  const { agregados } = await agregarSectores(localId, [nombre]);
+  const sector = await db.query.sectores.findFirst({
+    where: and(eq(sectores.localId, localId), sql`lower(${sectores.nombre}) = lower(${limpiar(nombre)})`),
+  });
+  if (!sector) throw new ApiError(500, "No se pudo guardar el sector. Intenta de nuevo.");
+  return { nombre: sector.nombre, nuevo: agregados > 0 };
+}
+
 async function obtenerSector(id: string) {
   const sector = await db.query.sectores.findFirst({ where: eq(sectores.id, id) });
   if (!sector) throw new ApiError(404, "El sector no existe.");
